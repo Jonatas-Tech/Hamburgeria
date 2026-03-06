@@ -1,0 +1,183 @@
+/* RESET E CONFIGURAÇÕES BÁSICAS */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #0a0a0a;
+    color: #ffffff;
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden; /* Evita rolagem horizontal */
+}
+
+/* HEADER RESPONSIVO */
+.hero {
+    position: relative;
+    height: 300px; /* Reduzido para ser mais amigável no mobile */
+    background: linear-gradient(rgba(0,0,0,0.5), rgba(10,10,10,1)), 
+                url('https://images.unsplash.com/photo-1550547660-d9450f859349?w=1200');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-bottom: 4px solid #FFC107;
+}
+
+.btn-voltar {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Oswald', sans-serif;
+    font-size: 0.8rem;
+    padding: 6px 12px;
+    border: 1px solid #FFC107;
+    background: rgba(0,0,0,0.6);
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2.5rem, 10vw, 4.5rem); /* Fonte fluida */
+    text-transform: uppercase;
+    line-height: 1;
+    text-align: center;
+}
+
+.logo span { color: #FFC107; }
+
+.tagline {
+    text-align: center;
+    letter-spacing: 3px;
+    font-size: 0.7rem;
+    color: #aaa;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+/* CONTAINER PRINCIPAL */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.section-title {
+    font-family: 'Oswald', sans-serif;
+    color: #FFC107;
+    font-size: clamp(1.8rem, 5vw, 2.8rem);
+    text-align: center;
+    margin: 40px 0 30px;
+    text-transform: uppercase;
+}
+
+/* GRID TOTALMENTE RESPONSIVO */
+.burger-grid {
+    display: grid;
+    /* 1 coluna por padrão (celular) */
+    grid-template-columns: 1fr; 
+    gap: 20px;
+}
+
+/* TABLETS: 2 colunas (número par) */
+@media (min-width: 600px) {
+    .burger-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
+    }
+}
+
+/* DESKTOP: 4 colunas (número par) */
+@media (min-width: 1024px) {
+    .burger-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+    }
+}
+
+/* ESTILO DOS CARDS */
+.burger-card {
+    background: #121212;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #1f1f1f;
+    display: flex;
+    flex-direction: column;
+}
+
+.burger-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3; /* Mantém a proporção da imagem independente do corte */
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+    text-align: center;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.card-info h3 {
+    font-size: 1.2rem;
+    margin-bottom: 8px;
+}
+
+.card-info p {
+    font-size: 0.85rem;
+    color: #999;
+    margin-bottom: 15px;
+    line-height: 1.4;
+}
+
+.price {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #FFC107;
+}
+
+/* LISTA DE BEBIDAS RESPONSIVA */
+.list-container {
+    background: #121212;
+    padding: 20px;
+    border-radius: 15px;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.list-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    font-size: 1rem;
+}
+
+.dots {
+    flex-grow: 1;
+    border-bottom: 1px dashed #333;
+    margin: 0 10px;
+    position: relative;
+    top: -4px;
+}
+
+.list-item span:last-child { 
+    color: #FFC107; 
+    font-weight: bold;
+    white-space: nowrap; /* Impede o preço de quebrar linha */
+}
+
+/* RODAPÉ */
+.final-info {
+    text-align: center;
+    padding: 40px 20px;
+    color: #444;
+    font-size: 0.8rem;
+}
